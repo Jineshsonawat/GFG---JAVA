@@ -1,0 +1,35 @@
+STATIC
+ - Static is a Keyword. We can use this with Functions, Variables, Blocks to make them static etc.
+ - static is class level initialization. Can not use inside the function
+ Two Types.
+ 1. Static Member.
+
+ - Static member associated with class not objects. We only use inside the class.
+ - We can access these member directly with class name, No need to instantiated the object of the class
+ - Static member will immediately be in the memory. Other needs to create the object.
+ - We can not use non-static in Static nut use static in non-static member.
+ - We cannot override the static function, Overloading is possible.
+ - Cannot be inherited.
+
+ 2. Static Block({}).
+
+ - Static {
+        system.out.println("Static Block")
+ }
+ - Blocks are not members can not be accessed.
+ - It gives output as soon as the program runs.
+
+ ****
+ public class GFG{
+ public static void main(String[] args) {}
+ }
+
+ - Do we ever make the object of main class -- No. (It is static no need to create object).
+ - Inside it works like (GFG.main())
+ - String[] args - if you want to run with arguments.
+ ****
+
+ Constructor Chaining.
+ - If we call a constructor from a constructor is called Constructor Chaining.
+ - This chaining statement has to be the first line in the function
+

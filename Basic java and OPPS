@@ -1,5 +1,5 @@
 Java is Machine independent language.
-
+Java always runs as Project.Java gives single file output only if there are no error in other files.
 First it has (.java) file -> Bytecode(.class) file -> code which depends on machine.
 
 There are 2 things which helps code to execute.
