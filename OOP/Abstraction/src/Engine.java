@@ -15,10 +15,10 @@ public abstract class Engine {
     public abstract void stop();
 }
 
-// we can use access modifier in a class where the file name is different
+// we can not use access modifier in a class where the file name is different
 class DieselEngine extends Engine {
 
-//    As the function is Final, Can be overridden
+//    As the function is Final, Can not be overridden
 //    public void engineFunc(){
 //        System.out.println("Start the working");
 //    }
