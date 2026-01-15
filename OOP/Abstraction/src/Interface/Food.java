@@ -4,6 +4,7 @@ public interface Food {
 //     Final/static are by default in interface for variables
      int value = 5;
 
+
 //    no need of public and abstract as it is by default
 //     Can use static(will have body) but not final
      void categoryItem();// These are called virtual functions(without body)

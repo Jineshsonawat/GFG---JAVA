@@ -1,0 +1,49 @@
+EXCEPTION HANDLING.
+- What to do when problem occurs is Exception Handling.
+Error - We can not solve. (int a/String b)(Need to correct the error).(Syntax error)
+Exception - Can Solve. (5/0).
+                                   Throwable                                (Parent)
+                           ------------|------------
+                         Error                  Exception                   (Child)
+
+- We can handle the Exception with try catch finally.
+try{
+   Doubtful code where we can get the Exception
+} catch(Exception e){
+   What to do when Exception occurred. (e is variable of Exception)
+} finally {
+   Code that need to run whether an Exception comes or not. (Mainly use in cleanup functions)
+}
+
+- We can also use Nested try catch blocks and the exception passed up the call stack until it is either caught by a try-catch block or reaches the JVM, which will terminate the program if unhandled called Exception propagation.
+
+- We can create our own Exception called Custom Exception by extends one of the Exception. Class name should end with Exception. such as -  JineshException.
+
+Throwable
+├── Exception
+│   ├── IOException
+│   │   └── FileNotFoundException
+│   ├── SQLException
+│   └── RuntimeException  (Unchecked Exception)(Interpretation time/Run time)
+│       ├── NullPointerException
+│       ├── ArithmeticException
+│       ├── ArrayIndexOutOfBoundsException
+│       └── NumberFormatException
+└── Error
+    ├── OutOfMemoryError
+    ├── StackOverflowError
+    └── VirtualMachineError
+
+
+Throw - If we want to throw and Exception use 'Throw' keyword. Mostly used for throwing Custom Exception.
+               throw new JineshException(""); // Syntax
+                     ---Object Creation-----
+
+Throws - Only for Compile time Exception.
+- We can use Throws for Exception but not for Exception chile Runtime Exception.
+
+Two ways to use.
+1. Either use try catch
+2. use throws keyword after function which can throw compile time exception
+
+
