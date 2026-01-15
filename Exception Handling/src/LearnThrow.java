@@ -13,7 +13,9 @@ public class LearnThrow {
 
 class LearnThrows {
     //    Use throws here or use try catch block.
-    public void fileFound(String a) throws FileNotFoundException {
+    //   We can throw Multiple Exception in one go.
+    public void fileFound(String a) throws FileNotFoundException, ArithmeticException //No use Just showing
+     {
         if (a.equals("No") || a.isEmpty()) {
             throw new FileNotFoundException("Where is the file?");
         }
