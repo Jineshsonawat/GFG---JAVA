@@ -1,0 +1,29 @@
+Lambda Expression is used to simplify the process to use Functional Interface method.
+
+****
+When we create a interface we have abstract Function and to call that abstract function we need to create a class, override the function and then create object of that class then call the function.
+We can call the function directly and remove all this process with the help of Lambda.
+****
+
+Functional Interface(FI) - When an interface has only one abstract function is FI. Can use @FunctionalInterface on Interface.
+
+- Can not create lambda without Functional Interface.
+
+Ex-
+public interface Lambda {
+    void doSomething();
+}
+              |----- For arguments
+  Lambda l = ( ) -> {          ---
+      \\ Implementation of      |
+       \\ method                | ---- Lambda Function.
+        return ....;            |
+  }                            ---
+
+ -- There are already 3 FI present in JAVA.
+ 1. Predicate - Job is to test the condition and return boolean. (Useful for filtering a list.)
+                Has boolean test(T t);
+ 2. Consumer - Whatever logic you write it consumes that value and do something on top of it, Return nothing.
+                Has void accept(T t);
+ 3. Function - It has 2 generics (Type and Return Type)
+               Has R apply(T t); R - return type.
