@@ -1,0 +1,42 @@
+Streams - It's a easy way to process data in a collection/array or map in a pipeline.
+    |---------------------------------------
+ Way to show,                              |-  takes element from a source, runs it and finish the process
+ does not store any data.
+
+ Most Important Streams are.
+ Map/filter/collect/forEach/sorted/toList/toCollection/reduce etc.
+
+- use all of these by stream() - creating a intermediate connection so that we can do operations.
+
+Ex. -
+streamResult =  result.stream()
+               .filter(n -> n > 10)  // Stage 1
+               .map(n -> n + 1)      // Stage 2
+               .sorted()             // Stage 3
+               .toList(); // toList is a function to terminate the Pipeline.
+
+ All are stateless work stage fully with elements but sorted() is a stateful one. It waits for every element to process then only it start the process. It acts like the last function call even if its in intermediate operation
+
+ Phase 1: Vertical Flow (Filtering and Mapping)
+
+ Elements move through the first two stages one at a time.
+ Stage 1 (filter): An element is pulled from result. If it is > 10, it moves to Stage 2. If not, it is discarded, and the next element is pulled.
+ Stage 2 (map): The element that passed the filter is immediately transformed (n + 1).
+ The "Buffer" Point: After being mapped, the element reaches sorted(). It cannot go any further yet. It is stored in an internal buffer.
+ This continues until every element from the source has been either discarded by the filter or mapped and placed into the buffer.
+
+
+ Phase 2: Horizontal Flow (Sorting and Termination)
+ Once the source is exhausted and all transformed elements are in the buffer:
+
+ Stage 3 (sorted): All collected elements are sorted at once.
+ Terminal Stage (toList): The sorted elements are now released from the buffer one-by-one and collected into
+ the final list.
+
+ Ex -
+   IntStream addition = IntStream.of(1,2,3,4);
+           System.out.println(addition.sum());
+
+           System.out.println(addition.count()); -- Error
+
+In Java, a Stream is "consumed" once a terminal operation (like .sum()) is executed and cannot be reused. Attempting to do so will result in an IllegalStateException.
