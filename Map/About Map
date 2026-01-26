@@ -1,0 +1,89 @@
+- It is a generic Interface. Stores Key value pair. As it is Interface we can not instantiate Map, Can create object the class who implements Map (ex. Hashmap)
+                     Map<K,V> m = new HashMap()<>;
+                          Key       Value
+                          A1        Aman
+                          A2        Jinesh
+                          A3        Vineet
+
+ getOrDefault(k, DV) - return value if key exist else return the DV, did not add the key value in MAP
+ computeIfAbsent() - Read.
+
+ HashMap - Hash as Hashing (Technique which can covert any Obj into Integer).
+
+ - There is a internal class called Object(By default parent of every class).
+ - Has 2 function called hashcode() and equals().
+  Hashcode() - Return a hashcode for the object.
+  equals() - Compare the reference of 2 objects and return boolean value.
+
+  Key         Value
+   0    ->     Jinesh
+   1    ->     Aman
+   2    ->     Golu
+   3    ->     Vineet
+   4    ->     Shekhar
+   5    ->     Lokesh
+   6    ->     Dharmesh
+   7    ->     Akash
+
+   [Jinesh][Aman][Golu][Vineet][Shekhar][Lokesh][Dharmesh][Akash] [][ ][] [] [] [] [] []
+      0       1     2     3        4        5        6       7     8 9 10 11 12 13 14 15
+
+- It will look like this as array Structure but these are buckets. (16 Buckets by default)
+- In array only integer key can exist but what if string key comes and what if duplicate key comes like
+      map.put(0, "Geethik") - Already have a value with 0 key.
+       so Hashing will come into picture.
+
+ Hashing - When you want to represent a data in a array like Structure where its value of Index and the value at the index both are meaningful.
+ It only works properly when the key is Integer then we can easily find arr[index].
+ Issue - If key is String the structure will not work.
+ Solution - It is where the hashcode() comes into picture and the array like Structure works.
+
+Ex. - There is a Hashmap where key is Object and value is Integer.
+ Key      Value
+Jinesh     30    | 74
+Aman       40    | 65
+Jaydeep    50    | 74
+
+if the hashcode is different it will save in different bucket,Here the 3rd one has the same hashcode, so it will attach the value to the same index.
+
+[Jinesh(30) -> Jaydeep(50)] [Aman(40)]  [] - like this.
+
+-- Hashmap contain an array of Node Object which can stored in Buckets.
+                                   Each Node has
+                                         |
+                                   Key       value Mapping
+CLass Node{
+     int hash;
+     K key;
+     V value;
+     Node next; // reference to the next code in case of hash collision.
+}
+
+
+Bucket - [][][][][][][][] - Each one can hold a LL. Can be different size/Capacity.
+                   Capacity = No. of Buckets * Load Factor.(By default 0.75)
+
+-- We need to find a hashcode in such a way that the no. of Buckets is less and the load is also less/ Linked data is also less.
+
+-- If we use by default hashcode function it will return 8-15 digits long value, so it will ive OOO issue/error because to find the value at that long number in array.
+
+INDEX Calculation.              |- (Bitwise And)
+          index = Hashcode(Key) & (n-1).    (n = No. of Buckets.)
+
+How it works--
+1. In case of adding/Putting the value in Buckets.
+ -- We check the Hashcode and if there is no value at that index put the value.
+ -- If there is already a value then it checks the equals(), If the hashcode and equals both are same as already present value it overrides/replace else add the value with new node at same index(attach the value).
+
+2. In case of get the value from key.
+ -- It will calculate the hashcode and index, Now it iterates the LL with equals and return the value as it find it..
+
+** When a hashmap changes the size then index will recalculate for all the elements.
+
+Currently Red Black Tree is used in Hashmap.
+
+
+
+
+
+
