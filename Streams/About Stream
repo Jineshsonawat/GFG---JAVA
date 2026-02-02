@@ -40,3 +40,8 @@ streamResult =  result.stream()
            System.out.println(addition.count()); -- Error
 
 In Java, a Stream is "consumed" once a terminal operation (like .sum()) is executed and cannot be reused. Attempting to do so will result in an IllegalStateException.
+
+.stream() is a Sequential Stream - Take one element at a time refine it then take 2.
+
+Parallel Stream - How it works. (Only good for large size of data.)
+It split the data into sets(Java decide of how many sets) in more than 1 thread and then the every split set works like sequential stream (all sets process together) and this make it Fast. But the order of data might be different.
