@@ -1,0 +1,71 @@
+Multithreading - To understand this we need to learn about Thread and for Thread learn Process.
+
+- To do a task there are different Process to complete it/can call different Process.
+- Thread is a part of Process.(Usually 1 P have 1 T, can have many threads(collection of threads))
+     | (Compute Something)
+   Virtual thing that can execute some piece of code.
+                       OR
+   There is a situation where are 2 people but only 1 is capable/needed of doing all task alone.
+                                                                |- No need of second one.
+                                                                (Means work can be done by single thread)
+ Ex -
+ There are A & B
+
+ Task - Every Step is dependent(D) on previous one. and all these task can be done by only one(either A and B)
+ 1. Order the Groceries.
+ 2. Chop the food. D -1
+ 3. Cook the food. D - 1,2
+ 4. Eat the Food.  D - 1,2,3
+
+ In situation if they need to make tea also then both task are independent and other can make tea till first can do first task, doing both task together is Multithreading (A & B doing set of activities and combining both outcome we have one process)
+
+ ** All java code we run on Main thread(Already Present).
+    Main thread wil only finish after all function are started/executed.
+ ** Already a class in Java names Thread(Can create thread with instantiation of this class)
+                         Thread t1 = new Thread(); - It is a thread though it will not work properly as we need.
+                                            |
+                      start() -------------- --------------- run()
+            Want to call run function               work we need to do with thread
+            call start() -> t1.start();             write the code inside run()
+
+-- Java always want that we extends(Inheritance) the Thread class - 1st Way
+-- We have another way to use Thread is Runnable(FI has run() method.)
+
+As start() and run(). We have one more function called join().
+When we call this method as (thread)t.join(). then every other call or piece of code after this will wait until the thread will finish their work.
+
+RACE CONDITION - When multiple threads update the variable or doing operation together then it might happen that the value will be altered/wrong result as outcome.
+
+Ex- two thread increment the count simultaneously the the result will not same. What actually happen is.
+
+To increment the value 1. Get the value 2. Add the value. 3. Set the value.
+Issue - when t1 get the value(as 10) and increase the value(11) at the same time t2 get the same value(10).
+        Both will set the same value as 11, but the correct incremented value is 12.
+
+Solution - User Synchronized keyword in the function or user Synchronized Block.
+                     |- It does that at a time only one thread can do the operation and other thread will wait
+                        Only used in Multithreaded Condition.
+                        By using this it is Thread safe
+                        Increased the time to get the consistent data(It's a trade off)
+
+1st Way        synchronized void increment(){
+                      System.out.println(Thread.currentThread().getName() + "- " + this.count);
+                      this.count++;
+                  }
+
+2nd Way         void increment(){
+                      System.out.println(Thread.currentThread().getName() + "- " + this.count);
+                      synchronized(this){ --- takes the object only
+                         this.count++;
+                      }
+                  }
+
+Interview perspective - As the use of Synchronized, It increases the time to complete the functionality, then why we use it.
+
+If is is single Thread and there are two loops 1 is increment 10 times and 2 is 20 times then it take 30 sec to complete(assuming 1 increment take 1 sec.). But in Multithreaded it will take less than 30 though using thread safe.
+
+Pooling - Limiting the no. of something to a certain amount.
+THREAD POOL - Limiting the no. of thread to a certain amount.
+              To do that Java has a Interface called ExecutorService
+
+
